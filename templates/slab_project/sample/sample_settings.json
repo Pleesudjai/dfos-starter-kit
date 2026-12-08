@@ -1,0 +1,81 @@
+{
+ "about": "Settings for the synthetic sample only. Measured on nothing, values planted for demonstration. Example inputs, not recommendations. The processing, line and optional values are those of example_settings_synthetic.json in this folder. The header and placement values are those of the handout program dfos_chain_synthetic.py. The universal_hrc value is the synthetic demonstration card named in the description of the hosted tool preview_universal_hrc. The c1609 held values are those of the synthetic card R1 the sample plot was made from, as typed in the recorded synthetic run of the group. The geometry is printed on the sample plot and is not typed here.",
+ "files": {
+  "top_header_file": "synthetic_luna_header_top.tsv",
+  "bottom_header_file": "synthetic_luna_header_bottom.tsv",
+  "odisi_scan_file": "synthetic_one_scan_odisi.tsv"
+ },
+ "header": {
+  "accept_x_suffix": false,
+  "send_face_from_file_key": null
+ },
+ "placement": {
+  "grid_pitch_mm": 500,
+  "long_leg_min_mm": 1000,
+  "leg_length_tolerance": 0.05,
+  "apply_rules_1_2": false
+ },
+ "line": {
+  "bottom_sensor_range": [
+   1.0,
+   10.0
+  ],
+  "top_sensor_range": [
+   10.2,
+   19.2
+  ],
+  "top_direction": "reversed",
+  "scan_row": null
+ },
+ "processing": {
+  "spike_rule": "active4",
+  "spike_gradient_limit": 5000.0,
+  "spike_median_window": 21,
+  "spike_median_tolerance": 25.0,
+  "spike_max_passes": 10,
+  "gap_limit": 19,
+  "gap_refill": true,
+  "min_piece_length": 0.6,
+  "edge_length": 0.3,
+  "trim_end_gaps": true,
+  "lowpass_cutoff": 0.1,
+  "lowpass_order": 8,
+  "top_fiber_depth": 0.0,
+  "bottom_fiber_depth": 125.0,
+  "curvature_sign_convention": "bottom minus top, sagging positive",
+  "curvature_every_nth_reading": 4,
+  "curvature_max_gap": 0.03,
+  "crack_threshold": 50.0,
+  "crack_bridge_readings": 0
+ },
+ "optional": {
+  "load_point_mm": [
+   1000.0,
+   4000.0
+  ],
+  "data_label": "synthetic, measured on nothing, values planted for demonstration",
+  "moment_curvature_file": null
+ },
+ "universal_hrc": {
+  "server_card": "TYPE_VI_PS_DEMO",
+  "server_card_source": "the synthetic demonstration sample named in the description of the hosted tool preview_universal_hrc, not a design, a test or a project",
+  "draft_card_id": null,
+  "section": null,
+  "bars": null,
+  "max_points": null
+ },
+ "c1609": {
+  "pdf_file": "SYNTHETIC_c1609_plot_only_R1.pdf",
+  "E": 30000.0,
+  "xi": 1.0,
+  "eps_cy": 0.0015,
+  "eps_cu": 0.0035,
+  "held_source": "the held values of the synthetic card R1 from which the synthetic plot was made, as typed in the recorded synthetic run, measured on nothing, not recommendations"
+ },
+ "c1609_geometry": {
+  "L": null,
+  "b": null,
+  "h": null,
+  "S2": null
+ }
+}

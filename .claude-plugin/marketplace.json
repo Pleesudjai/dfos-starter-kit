@@ -1,0 +1,11 @@
+{
+  "name": "dfos-starter-kit",
+  "owner": { "name": "Mobasher group, Arizona State University" },
+  "plugins": [
+    {
+      "name": "dfos-starter-kit",
+      "source": "./",
+      "description": "DFOS Starter Kit, the session commands, the wisc-setup and dfos-first-steps skills, the dfos-walkthrough-guide agent, and a starter slab project that calls the hosted tools with a key."
+    }
+  ]
+}

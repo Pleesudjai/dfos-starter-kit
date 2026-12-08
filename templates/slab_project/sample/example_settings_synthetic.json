@@ -1,0 +1,62 @@
+{
+ "label": "synthetic, measured on nothing, values planted for demonstration",
+ "status": "example inputs, not recommendations",
+ "settings": {
+  "spike_rule": "active4",
+  "spike_gradient_limit": 5000.0,
+  "spike_median_window": 21,
+  "spike_median_tolerance": 25.0,
+  "spike_max_passes": 10,
+  "gap_limit": 19,
+  "gap_refill": true,
+  "min_piece_length": 0.6,
+  "edge_length": 0.3,
+  "trim_end_gaps": true,
+  "lowpass_cutoff": 0.1,
+  "lowpass_order": 8,
+  "top_fiber_depth": 0.0,
+  "bottom_fiber_depth": 125.0,
+  "curvature_sign_convention": "bottom minus top, sagging positive",
+  "curvature_every_nth_reading": 4,
+  "curvature_max_gap": 0.03,
+  "crack_threshold": 50.0,
+  "crack_bridge_readings": 0
+ },
+ "source_of_each_setting": {
+  "spike_rule": "the skill constant C100_A4 names active4",
+  "spike_gradient_limit": "skill code default",
+  "spike_median_window": "skill code default",
+  "spike_median_tolerance": "skill code default",
+  "spike_max_passes": "skill code default",
+  "gap_limit": "skill code default",
+  "gap_refill": "skill code default",
+  "min_piece_length": "skill code default",
+  "edge_length": "skill code default",
+  "trim_end_gaps": "skill code default",
+  "lowpass_cutoff": "skill code default",
+  "lowpass_order": "skill code default",
+  "top_fiber_depth": "picked for the example, the self test separation of 125 mm",
+  "bottom_fiber_depth": "picked for the example, the self test separation of 125 mm",
+  "curvature_sign_convention": "the convention the skill curvature function implements",
+  "curvature_every_nth_reading": "skill code default",
+  "curvature_max_gap": "skill code default",
+  "crack_threshold": "picked for the example, so the planted bump of 80 microstrain forms a zone",
+  "crack_bridge_readings": "picked for the example, no bridge, a run ends at a dropped reading"
+ },
+ "odisi_file": "synthetic_one_scan_odisi.tsv",
+ "odisi_ranges": {
+  "bottom_sensor_range": [
+   1.0,
+   10.0
+  ],
+  "top_sensor_range": [
+   10.2,
+   19.2
+  ],
+  "top_direction": "reversed"
+ },
+ "load_point_mm": [
+  1000.0,
+  4000.0
+ ]
+}

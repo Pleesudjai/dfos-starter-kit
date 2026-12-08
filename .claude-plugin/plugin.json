@@ -1,0 +1,6 @@
+{
+  "name": "dfos-starter-kit",
+  "version": "0.1.0",
+  "description": "DFOS Starter Kit. A Claude Code layout to read and change, five session commands, the wisc-setup skill, a teaching skill and agent, and a starter slab project whose step programs call the hosted research-diffusion tools with a personal key.",
+  "author": { "name": "Mobasher group, Arizona State University" }
+}
