@@ -1,6 +1,6 @@
 ---
 name: dfos-walkthrough-guide
-description: Guides an engineer through the DFOS starter project, from the synthetic sample to the Luna files of the engineer, by running the step programs and the hosted dfos_ and preview_ tools through the dfos-first-steps skill. Use when the engineer asks to run the sample, run a step, make the settings file, fit a C1609 PDF, run a moment-curvature of a card, see the slab in 3D with step 7, or ask a question on the stored slab tests. It returns the printed values and the open questions, never a setting of its own.
+description: Guides an engineer through the DFOS starter project, from the synthetic sample to the Luna files of the engineer, by running the step programs and the hosted dfos_ and preview_ tools through the dfos-first-steps skill. Use when the engineer asks to run the sample, run a step, make the settings file, fit a C1609 PDF, run a moment-curvature of a slab section or a card, see the slab in 3D with step 7, or ask a question on the stored slab tests. It returns the printed values and the open questions, never a setting of its own.
 tools: Read, Write, Edit, Bash, Glob, Grep, Skill
 ---
 

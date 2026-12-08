@@ -66,12 +66,14 @@ Run each program from this folder, with the settings file as its argument. Answe
 | 2. Place the fiber on the plan | `python step2_place_fiber.py <settings>.json` | `dfos_place_fiber` | `placement.grid_pitch_mm`, `placement.long_leg_min_mm`, `placement.leg_length_tolerance`, `placement.apply_rules_1_2` |
 | 3. Walk the fiber | `python step3_walk.py <settings>.json` | `dfos_walk` | none, it reads the answer of step 2 |
 | 4. Process a top and bottom pair | `python step4_process_pair.py <settings>.json` | `dfos_process_profile_pair` | `files.odisi_scan_file`, every key of `line` and `processing`, optional keys of `optional` |
-| 5. Moment-curvature of a card | `python step5_universal_hrc.py <settings>.json` | `preview_universal_hrc` or `preview_universal_hrc_from_card` | one of `universal_hrc.server_card` or `universal_hrc.draft_card_id`, with `universal_hrc.section` for a draft card |
+| 5. Moment-curvature of a section | `python step5_universal_hrc.py <settings>.json`, and as an extra example `--card <server card id>` | `preview_universal_hrc_from_card` or `preview_universal_hrc` | one of `universal_hrc.draft_card_id` with `universal_hrc.section`, or `universal_hrc.server_card` |
 | 6. Fit a C1609 plot from a PDF | `python step6_fit_c1609_pdf.py <settings>.json`, then the same with `--confirm` | `preview_c1609_record_from_pdf`, then `preview_c1609_fit_from_sheet`, `preview_job_status`, `preview_c1609_report` | `c1609.pdf_file`, then `c1609.E`, `c1609.xi`, `c1609.eps_cy`, `c1609.eps_cu`, and `c1609_geometry.*` only where the sheet prints no value |
 | 7. See the slab in 3D | `python step7_view_3d.py <settings>.json`, or with `--demo` | none, it runs on the laptop with no key | the tables of `viewer3d_inputs/` and `line.*`, it reads the answer of step 4. With no `viewer3d_inputs/` beside the settings file it draws the invented demo slab |
 
 Steps 1 to 3 take one face alone when the face is added, for example `python step1_read_header.py my_settings.json top`.
 Step 5 lists the draft cards of the key with `python step5_universal_hrc.py <settings>.json --list`.
+The sample of step 5 names the draft card that step 6 saved on the synthetic C1609 plot of the sample. If step 5
+refuses that card, run step 6 on the sample first and give the engineer the card id it prints.
 On the sample, the settings file is `sample/sample_settings.json`. On the files of the engineer it is `my_settings.json`,
 made by copying `my_settings_TEMPLATE.json` and filling in every null with values the engineer gives.
 
@@ -116,7 +118,11 @@ On `sample/sample_settings.json` the programs print these values. They are synth
 - Step 2: each fiber one long leg, Luna 9000 mm, grid 9000 mm, straight, worst length error 0.0.
 - Step 4: bottom raw peak 300.0 at 5.2004 m, clean peak 80.6 at 3.5026 m. Top raw min -62.1, clean min -60.0.
   Curvature raw peak 2395.2, clean peak 1103.7, separation 125.0 mm. Three bottom crack zones, one labelled.
-- Step 5: card TYPE_VI_PS_DEMO, cracking moment M_cr = 6,788.92 kN-m, peak moment M_max = 11,122 kN-m.
+- Step 5: slab strip b = 1000 mm, h = 150 mm, draft card c1609-draft-21a242fec6f1205bf7c7fe7e, material
+  characterized False, cracking moment M_cr = 14.34 kN-m, peak moment M_max = 19.26 kN-m, 367 points
+  returned. The thickness is the invented DEMO slab of step 7 and the width a strip of one metre, synthetic,
+  measured on nothing. Extra run `--card TYPE_VI_PS_DEMO`, the synthetic I-section card of the server,
+  M_cr = 6,788.92 kN-m, M_max = 11,122 kN-m.
 - Step 6, pass 1: route plot, 57 rows, APPROXIMATION, largest load 38.52 kN at 0.0615 mm, geometry L = 450,
   b = 150, h = 150, S2 = 150 mm printed on the sheet.
 - Step 6, pass 2: beta_1 2.74188, sigma_cr_MPa 3.80603, mu_1 0.360492, mu_2 0.3209, mu_3 0.218856, fit error

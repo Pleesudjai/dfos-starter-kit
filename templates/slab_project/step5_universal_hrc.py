@@ -2,6 +2,11 @@
 
 Run:   python step5_universal_hrc.py my_settings.json            (runs the card named in the settings)
        python step5_universal_hrc.py my_settings.json --list     (lists the draft cards of your key, runs nothing)
+       python step5_universal_hrc.py my_settings.json --card <id>   (runs one server card as an extra example, for
+                                    instance the synthetic I-section TYPE_VI_PS_DEMO, saved as step5_card_*)
+
+On the sample the settings run a slab strip, b = 1000 mm and h = 150 mm, with the draft card saved by step 6 on the
+synthetic C1609 plot. Every value of it is synthetic, measured on nothing. See the _source lines of the sample.
 
 The program holds no material value. The material comes from a card the server holds, in one of two ways.
 Set exactly one of them in the settings file.
@@ -45,8 +50,14 @@ def main():
     if "--list" in sys.argv[2:]:
         list_cards(out, c.get_key())
         return
+    prefix = "step5_"
     server_card = c.value(settings, "universal_hrc", "server_card")
     draft_card = c.value(settings, "universal_hrc", "draft_card_id")
+    if "--card" in sys.argv[2:]:
+        i = sys.argv.index("--card")
+        if i + 1 >= len(sys.argv):
+            c.stop("Give the id of a server card after --card, for example --card TYPE_VI_PS_DEMO.", 2)
+        server_card, draft_card, prefix = sys.argv[i + 1], None, "step5_card_"
     if (server_card is None) == (draft_card is None):
         c.stop("Set exactly one of universal_hrc.server_card and universal_hrc.draft_card_id in the settings file. "
                "The program has no default card. Run with --list to see the draft cards of your key.", 2)
@@ -67,7 +78,7 @@ def main():
 
     async def work(call):
         ans = await call(tool, {"inputs_json": json.dumps(inputs)})
-        p = c.save_json(out, "step5_uhrc.json", ans)
+        p = c.save_json(out, prefix + "uhrc.json", ans)
         res = ans.get("result") or {}
         mat = res.get("material") or {}
         env = res.get("envelope") or {}
@@ -89,13 +100,13 @@ def main():
         cols = [k for k in ("beta", "k", "phi", "M", "strain_top", "strain_bot") if isinstance(env.get(k), list)]
         if cols:
             rows = zip(*[env[k] for k in cols])
-            csv = out / "step5_envelope.csv"
+            csv = out / (prefix + "envelope.csv")
             csv.write_text(",".join(cols) + "\n" + "\n".join(",".join(map(str, r)) for r in rows) + "\n",
                            encoding="utf-8")
             print("   envelope saved: " + str(csv) + ", plot every point joined in order")
         svg = (ans.get("section_drawing") or {}).get("svg")
         if isinstance(svg, str) and svg.lstrip().startswith("<svg"):
-            sp = out / "step5_section.svg"
+            sp = out / (prefix + "section.svg")
             sp.write_text(svg, encoding="utf-8")
             print("   section drawing saved: " + str(sp))
         print("   answer saved: " + str(p))

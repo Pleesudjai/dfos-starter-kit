@@ -84,11 +84,11 @@
  },
  "universal_hrc": {
   "server_card": null,
-  "server_card_note": "Step 5. The id of a card the server offers. Set this one OR draft_card_id, never both. Ask the group which cards your key may run. You must supply it if you use this route.",
+  "server_card_note": "Step 5. The id of a card the server offers. Set this one OR draft_card_id, never both. Ask the group which cards your key may run. You must supply it if you use this route. Any server card also runs as an extra example with   python step5_universal_hrc.py my_settings.json --card <id>",
   "draft_card_id": null,
   "draft_card_id_note": "Step 5. The id of a draft card of your key, for example the card saved by step 6. See the ids with   python step5_universal_hrc.py my_settings.json --list",
   "section": null,
-  "section_note": "Step 5, needed with draft_card_id. {\"prism\": true} for the prism of the card, {\"b\": .., \"h\": ..} in mm, or {\"vertices\": [[x, y], ...]} in mm. You must supply it.",
+  "section_note": "Step 5, needed with draft_card_id. {\"prism\": true} for the prism of the card, {\"b\": .., \"h\": ..} in mm, or {\"vertices\": [[x, y], ...]} in mm. For a slab, a strip of the width you choose and the slab thickness, both from you. You must supply it.",
   "bars": null,
   "bars_note": "Step 5, optional, with draft_card_id. A list of bar groups {y, area, strain, stress_MPa} or {y, area, rebar_card}, as the hosted tool describes. Leave null for no bars.",
   "max_points": null,

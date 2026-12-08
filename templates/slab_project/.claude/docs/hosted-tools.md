@@ -14,7 +14,7 @@ The tool descriptions live on the server. Ask Claude Code to list the tools of `
 | `step2_place_fiber.py` | `dfos_place_fiber` | `step2_placed_top.json`, `step2_placed_bottom.json` |
 | `step3_walk.py` | `dfos_walk` | `step3_walk_top.json`, `step3_walk_bottom.json` |
 | `step4_process_pair.py` | `dfos_process_profile_pair` | `step4_pair.json`, `step4_<name>.png` |
-| `step5_universal_hrc.py` | `preview_universal_hrc` or `preview_universal_hrc_from_card`, `preview_cards_list` with `--list` | `step5_uhrc.json`, `step5_envelope.csv`, `step5_section.svg`, `step5_cards.json` |
+| `step5_universal_hrc.py` | `preview_universal_hrc` or `preview_universal_hrc_from_card`, `preview_cards_list` with `--list` | `step5_uhrc.json`, `step5_envelope.csv`, `step5_section.svg`, `step5_cards.json`, with `--card` the same names starting step5_card_ |
 | `step6_fit_c1609_pdf.py` | `preview_c1609_record_from_pdf`, then with `--confirm` `preview_c1609_fit_from_sheet`, `preview_job_status`, `preview_c1609_report` | `step6_record_read.json`, `step6_fit.json`, `step6_report.md`, `step6_report.html`, `step6_fig_<name>.svg` |
 | `step7_view_3d.py` | none. It runs on the laptop with no key and sends nothing. It reads `step4_pair.json` and the tables of `viewer3d_inputs/` | index.html and its files in the folder viewer3d, the demo tables in viewer3d, folder inputs |
 

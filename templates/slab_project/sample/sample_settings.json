@@ -1,5 +1,5 @@
 {
- "about": "Settings for the synthetic sample only. Measured on nothing, values planted for demonstration. Example inputs, not recommendations. The processing, line and optional values are those of example_settings_synthetic.json in this folder. The header and placement values are those of the handout program dfos_chain_synthetic.py. The universal_hrc value is the synthetic demonstration card named in the description of the hosted tool preview_universal_hrc. The c1609 held values are those of the synthetic card R1 the sample plot was made from, as typed in the recorded synthetic run of the group. The geometry is printed on the sample plot and is not typed here.",
+ "about": "Settings for the synthetic sample only. Measured on nothing, values planted for demonstration. Example inputs, not recommendations. The processing, line and optional values are those of example_settings_synthetic.json in this folder. The header and placement values are those of the handout program dfos_chain_synthetic.py. The universal_hrc values are a slab strip, synthetic, measured on nothing. The material is the draft card saved by step 6 on the synthetic C1609 plot of this sample, fit error 0.431 % of P1. The thickness h = 150 mm is the invented DEMO slab of the 3D viewer, and the width b = 1000 mm is a strip of one metre of slab width. No bars. The synthetic demonstration card TYPE_VI_PS_DEMO, an I-section, named in the description of the hosted tool preview_universal_hrc, runs as the extra example with --card TYPE_VI_PS_DEMO. The c1609 held values are those of the synthetic card R1 the sample plot was made from, as typed in the recorded synthetic run of the group. The geometry is printed on the sample plot and is not typed here.",
  "files": {
   "top_header_file": "synthetic_luna_header_top.tsv",
   "bottom_header_file": "synthetic_luna_header_bottom.tsv",
@@ -57,12 +57,18 @@
   "moment_curvature_file": null
  },
  "universal_hrc": {
-  "server_card": "TYPE_VI_PS_DEMO",
-  "server_card_source": "the synthetic demonstration sample named in the description of the hosted tool preview_universal_hrc, not a design, a test or a project",
-  "draft_card_id": null,
-  "section": null,
+  "server_card": null,
+  "draft_card_id": "c1609-draft-21a242fec6f1205bf7c7fe7e",
+  "draft_card_id_source": "the draft card saved by step 6 pass 2 on sample/SYNTHETIC_c1609_plot_only_R1.pdf in the test run of 8 December 2026, record scan-SYNTHETIC_c1609_plot_only_R1.csv, fit error 0.431 % of P1, status draft, not reviewed",
+  "section": {
+   "b": 1000,
+   "h": 150
+  },
+  "section_source": "h = 150 mm, the thickness of the invented DEMO slab of the 3D viewer (viewer3d/demo_slab.py). b = 1000 mm, a strip of one metre of slab width. Synthetic, measured on nothing.",
   "bars": null,
-  "max_points": null
+  "bars_source": "none, the slab strip of the sample carries no bars",
+  "max_points": null,
+  "extra_run": "python step5_universal_hrc.py sample/sample_settings.json --card TYPE_VI_PS_DEMO, the synthetic I-section card of the server, saved as step5_card_*"
  },
  "c1609": {
   "pdf_file": "SYNTHETIC_c1609_plot_only_R1.pdf",
