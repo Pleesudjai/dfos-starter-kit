@@ -36,6 +36,7 @@ Never ask me to paste my key in the chat. Tell me where to type it myself.
 | `skills/dfos-first-steps/` | A short teaching skill that walks an engineer through the step programs. `HOW_THIS_SKILL_IS_WRITTEN.md` beside it explains each part. |
 | `agents/dfos-walkthrough-guide.md` | A short teaching agent that wraps the skill. |
 | `guides/` | The preparation sheet and the run sheet of the session, as PDF and markdown. Claude can read them and do the steps with the engineer. |
+| `jelgava3_i3_sample/` | Measured records of one field test point, two strain files cut to every 100th scan, the cable and test point plan as a PDF and the cable map tables. See its `README.md`. |
 | `templates/slab_project/` | The starter project. Copy it, open it in VS Code, and work in it. |
 
 Inside `templates/slab_project/`:
