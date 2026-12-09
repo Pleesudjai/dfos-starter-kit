@@ -9,6 +9,24 @@ https://www.research-diffusion.com/mcp, behind a personal key. The step programs
 engineer, send them to the service with the key, and save the answers. Every answer is draft, preview only,
 not for design. The last step draws the slab, the fibers and their strain in 3D on the laptop, with no key.
 
+## Let Claude do the preparation with you
+
+The folder `guides/` holds the two sheets of the session, each as a PDF and as a markdown file.
+
+| File | What it is |
+|---|---|
+| `guides/PREPARATION_FOR_ENGINEERS.pdf` | Install, key, connector and the five line self check, before the session. |
+| `guides/SESSION_2H_RUNSHEET.pdf` | The two hour session, block by block, with the values the sample prints. |
+
+Open Claude Code in any folder, attach or point to the preparation sheet, and type the request below. Claude then
+runs the steps one at a time and stops at each step that needs the engineer, such as the personal key.
+
+```
+Read guides/PREPARATION_FOR_ENGINEERS.pdf and take me through it one step at a time.
+Run each command for me, show me the output, and wait for my OK before the next step.
+Never ask me to paste my key in the chat. Tell me where to type it myself.
+```
+
 ## What is in the kit
 
 | Item | What it is |
@@ -17,6 +35,7 @@ not for design. The last step draws the slab, the fibers and their strain in 3D 
 | `skills/wisc-setup/` | How to set up the same layout in a new project, with a gate script for the Tier 3 folder. |
 | `skills/dfos-first-steps/` | A short teaching skill that walks an engineer through the step programs. `HOW_THIS_SKILL_IS_WRITTEN.md` beside it explains each part. |
 | `agents/dfos-walkthrough-guide.md` | A short teaching agent that wraps the skill. |
+| `guides/` | The preparation sheet and the run sheet of the session, as PDF and markdown. Claude can read them and do the steps with the engineer. |
 | `templates/slab_project/` | The starter project. Copy it, open it in VS Code, and work in it. |
 
 Inside `templates/slab_project/`:
